@@ -39,3 +39,14 @@
   - Dart ではシャドーイングされていないフィールドに `this.` を付けると `unnecessary_this` 警告が出る。
 - **設計上の気づき・他言語との対比:**
   - 不変状態＋`copyWith` の設計は React の state 更新と同様、並行処理のデータ不整合防止と UI の高速な差分検知の基盤になる。
+
+### 2026-12-09 | Phase 1: Dart 3 モダン構文（Records・Patterns・sealed class・switch 式）
+
+- **学んだ核心（自分の言葉での要約）:**
+  - `sealed class` と `switch` 式（および `switch` 文）を組み合わせることで、全パターンの考慮漏れをコンパイル時に検出できる。
+  - `||` パターンで複数ケースをまとめたり、オブジェクトパターンでフィールドを直接取り出したりできる。
+  - Records（`({int successCount, int errorCount})`）と分割代入により、専用 DTO クラスを作らずに型安全な多値返却が書ける。
+- **ハマったポイント・疑問点:**
+  - `switch` 式は値を返す式、カウントアップなど副作用を伴う分岐は通常の `switch` 文（`break` 不要）を使うとすっきり書ける。
+- **設計上の気づき・他言語との対比:**
+  - `sealed class` による状態表現は TypeScript の Discriminated Union や Rust の `enum` と同じく、不正な状態の組み合わせを型レベルで排除できる。
