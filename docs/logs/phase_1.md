@@ -50,3 +50,14 @@
   - `switch` 式は値を返す式、カウントアップなど副作用を伴う分岐は通常の `switch` 文（`break` 不要）を使うとすっきり書ける。
 - **設計上の気づき・他言語との対比:**
   - `sealed class` による状態表現は TypeScript の Discriminated Union や Rust の `enum` と同じく、不正な状態の組み合わせを型レベルで排除できる。
+
+### 2026-12-10 | Phase 1: 非同期処理（`Future` と `Stream` / `StreamController`）
+
+- **学んだ核心（自分の言葉での要約）:**
+  - `Future` / `async-await` は 1 回限りの非同期結果（API 通信や DB 参照）、`Stream` は時間経過で何度も流れてくる連続イベント（バーコード連続スキャン等）を扱う。
+  - `StreamController` は private（`_controller`）に閉じ込め、外部には `stream` のみを公開（カプセル化）する。
+  - `await for` でストリームを順次購読し、個別のエラーを `try-catch` で捕捉することで連続処理が中断しないようにできる。
+- **ハマったポイント・疑問点:**
+  - 連続スキャンでは毎回リモート API を待つと現場作業が止まるため、実務ではローカル DB キャッシュ（オフラインファースト）と組み合わせて設計する。
+- **設計上の気づき・他言語との対比:**
+  - 画面破棄時の `StreamSubscription.cancel()` / `StreamController.close()` を忘れると、CPU 無駄遣い・メモリリーク・破棄済み画面の更新クラッシュにつながる。
