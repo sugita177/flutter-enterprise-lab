@@ -35,17 +35,21 @@ class MockBarcodeScanner {
   }
 }
 
+Future<void> _lookupAndPrint(String code) async {
+  try {
+    final name = await fetchItemName(code);
+    print('success - name: $name, code: $code');
+  } catch (e) {
+    print('failure - code: $code ($e)');
+  }
+}
+
 Future<void> main() async {
   print('=== 1. Future と try-catch (単発の非同期処理) ===');
   // (4): fetchItemName('4901234567890') と fetchItemName('9999999999999') を
   // try-catch 付きで await し、成功時は商品名、失敗時はエラーメッセージを出力してください。
   for (final code in ['4901234567890', '9999999999999']) {
-    try {
-      final name = await fetchItemName(code);
-      print('success - name: $name, code: $code');
-    } catch (e) {
-      print('failure - code: $code');
-    }
+    await _lookupAndPrint(code);
   }
 
   print('\n=== 2. Stream と連続スキャン処理 ===');
@@ -58,11 +62,6 @@ Future<void> main() async {
   //       （もし先に `await scanner.simulateScanning()` してしまうと close 後に購読することになります！）
   unawaited(scanner.simulateScanning());
   await for (final code in scanner.scans) {
-    try {
-      final name = await fetchItemName(code);
-      print('success - name: $name, code: $code');
-    } catch (e) {
-      print('failure - code: $code');
-    }
+    await _lookupAndPrint(code);
   }
 }
