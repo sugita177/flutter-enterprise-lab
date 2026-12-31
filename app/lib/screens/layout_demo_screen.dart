@@ -102,7 +102,7 @@ class _SummaryBanner extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // 左側の '作業中: 入庫検品'（Expanded で包むと超狭小画面でも安全です）
-          Expanded(child: Text('作業中: 入庫検品')),
+          const Expanded(child: Text('作業中: 入庫検品')),
           // 右側の '全 $totalCount 件'（style: theme.textTheme.titleSmall 等）
           Text('全 $totalCount 件', style: theme.textTheme.titleSmall),
         ],

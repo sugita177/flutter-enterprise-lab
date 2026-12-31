@@ -28,7 +28,7 @@ macOS（Apple Silicon）上の最小構成（Flutter SDK + Google Chrome）で�
 
 - [x] 宣言的 UI、Widget ツリー（Widget / Element / RenderObject の役割）、`StatelessWidget` と `StatefulWidget` のライフサイクル、`BuildContext` の仕組み
 - [x] 画面サイズに依存しない業務レイアウト（`Column`, `Row`, `Expanded`, `Flexible`, `ListView.builder`）と業務用 UI 配慮（タップ領域・高視認性・エラー表現）
-- [ ] 業務入力フォームと連続入力制御（`TextFormField`、`FocusNode` によるスキャン後自動フォーカス移動、バリデーション、確認ダイアログ・スナックバー）
+- [x] 業務入力フォームと連続入力制御（`TextFormField`、`FocusNode` によるスキャン後自動フォーカス移動、バリデーション、確認ダイアログ・スナックバー）
 - [ ] 画面遷移とルーティング設計（`Navigator` の基礎と、`go_router` による宣言的ルーティング・認証ガードの基礎）
 
 ---

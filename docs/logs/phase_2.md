@@ -28,3 +28,16 @@
   - `Container` の `BoxDecoration`（`color` + `borderRadius`）と `Text` の組み合わせで、数量バッジのようなタグ風パーツを構成できる。
 - **設計上の気づき・他言語との対比:**
   - Flutter のレイアウトは「親から制約が降り、子がサイズを決めて返し、親が配置する」という 1 パス設計（CSS Flexbox に近いが、無限制約の扱いが厳格）。
+
+### 2026-12-31 | Phase 2: 業務入力フォームと連続入力制御
+
+- **学んだ核心（自分の言葉での要約）:**
+  - `Form` + `GlobalKey<FormState>` + `TextFormField` により、複数項目のバリデーションを一括実行できる。
+  - `TextEditingController`（プログラムからのクリア・書き換え）と `FocusNode`（`requestFocus()` による自動フォーカス移動）は OS の IME と連動する命令的操作であり、連続スキャン UI に不可欠。
+  - `Controller` / `FocusNode` は `dispose()` で必ず解放する。
+  - 連続作業を止めない通知には `SnackBar`、全削除など取り消せない操作の前には `showDialog` (`AlertDialog`) を使い分ける。
+- **ハマったポイント・疑問点:**
+  - `GlobalKey` は React の `useRef` のように子の `State`（`FormState`）を外から操作するための仕組み。
+- **設計上の気づき・他言語との対比:**
+  - `validator` は「エラーなら文字列、OK なら `null`」というシンプルな契約。
+  - `await showDialog` の後など非同期処理の後に `setState` や `context` を使う際は `mounted` チェックを入れて安全性を高める。
