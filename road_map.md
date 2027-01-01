@@ -35,10 +35,10 @@ macOS（Apple Silicon）上の最小構成（Flutter SDK + Google Chrome）で�
 
 ## Phase 3: テストの基礎学習（テスト実践前の必須ステップ）
 
-- [ ] `flutter_test` パッケージの仕組み、テストディレクトリ構成、`flutter test` の実行とカバレッジ確認
-- [ ] 純粋な Dart クラス・ドメインロジックの単体テスト（Unit Test: `group`, `test`, `expect`, マッチャー、`setUp` / `tearDown`）
-- [ ] 依存性の抽象化とテストダブル（Fake / Stub / Mock）を使ったテスト手法（外部依存を切り離す設計）
-- [ ] Widget テストの基礎（`testWidgets`, `WidgetTester`, `find`, `pump` / `pumpAndSettle` による描画とユーザー操作の自動検証）
+- [x] `flutter_test` パッケージの仕組み、テストディレクトリ構成、`flutter test` の実行とカバレッジ確認
+- [x] 純粋な Dart クラス・ドメインロジックの単体テスト（Unit Test: `group`, `test`, `expect`, マッチャー、`setUp` / `tearDown`）
+- [x] 依存性の抽象化とテストダブル（Fake / Stub / Mock）を使ったテスト手法（外部依存を切り離す設計）
+- [x] Widget テストの基礎（`testWidgets`, `WidgetTester`, `find`, `pump` / `pumpAndSettle` による描画とユーザー操作の自動検証）
 
 ---
 

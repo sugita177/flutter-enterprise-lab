@@ -11,7 +11,7 @@
 - [Phase 0: 最小構成での環境構築とプロジェクト初期化](./docs/logs/phase_0.md)
 - [Phase 1: Dart 言語の基礎と型安全性](./docs/logs/phase_1.md)
 - [Phase 2: Flutter の UI 基礎と業務画面レイアウト](./docs/logs/phase_2.md)
-- Phase 3: テストの基礎学習（`docs/logs/phase_3.md` — 開始時に作成）
+- [Phase 3: テストの基礎学習](./docs/logs/phase_3.md)
 - Phase 4: 状態管理とエンタープライズ・アーキテクチャ（`docs/logs/phase_4.md` — 開始時に作成）
 - Phase 5: エンタープライズ携帯端末のコア要件（`docs/logs/phase_5.md` — 開始時に作成）
 - Phase 6: 携帯端末ハードウェア・OS 連携の設計パターン（`docs/logs/phase_6.md` — 開始時に作成）
