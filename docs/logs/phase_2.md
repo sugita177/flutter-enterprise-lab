@@ -41,3 +41,14 @@
 - **設計上の気づき・他言語との対比:**
   - `validator` は「エラーなら文字列、OK なら `null`」というシンプルな契約。
   - `await showDialog` の後など非同期処理の後に `setState` や `context` を使う際は `mounted` チェックを入れて安全性を高める。
+
+### 2027-01-01 | Phase 2: 画面遷移とルーティング設計（`Navigator` / `go_router`）
+
+- **学んだ核心（自分の言葉での要約）:**
+  - `Navigator` はスタック（push / pop）で画面を管理しており、ネストされた `GoRoute` で遷移すると `AppBar` が自動で戻るボタン（`<-`）を表示してくれる。
+  - `go_router` の `redirect` と `refreshListenable` を組み合わせることで、認証状態の変化に応じた画面リダイレクトを一元管理できる。
+  - URL パラメータ（`state.pathParameters`）は実行時に決まる値のため、`const` コンストラクタには渡せない。
+- **ハマったポイント・疑問点:**
+  - `const _DetailScreen(terminalId: terminalId)` で `const_with_non_constant_argument` エラーが出たが、実行時変数を受け取るため `const` を外すことで解決した。
+- **設計上の気づき・他言語との対比:**
+  - 各画面の `initState()` でログインチェックを行うとチェック漏れや保守性低下につながるため、宣言的ルーターの `redirect` で一括ガードするのが安全。
