@@ -36,3 +36,14 @@
   - `cart.clear()` を呼ぶ前に `cart.totalQuantity` を退避して `SubmitSuccess` に渡す順序が重要。
 - **設計上の気づき・他言語との対比:**
   - テストダブルを使うことで、500 エラーなどの異常系をいつでも確実に再現でき、サーバー開発と並行して品質を担保できる。
+
+### 2027-01-01 | Phase 3: Widget テストの基礎（`FormDemoScreen` 操作検証）
+
+- **学んだ核心（自分の言葉での要約）:**
+  - `testWidgets` と `WidgetTester` を使い、仮想ツリー上で入力（`enterText`）・タップ（`tap`）・`SnackBar` / `AlertDialog` 表示までを高速に自動検証できた。
+  - 個別画面のテスト時は `MaterialApp(home: ...)` で包んでテストする必要がある。
+  - テストでは `tap` 後に `pump()` / `pumpAndSettle()` を呼ばないと描画フレームが進まず UI 変化を検証できない。
+- **ハマったポイント・疑問点:**
+  - 登録ボタン・削除確定ボタンの `tap` 直後に `pumpAndSettle()` を書き忘れたため `Found 0 widgets` で失敗したが、フレーム進行の仕組みを理解して解決した。
+- **設計上の気づき・他言語との対比:**
+  - 要素探索は文言変更に弱い `find.text()` よりも、外に出ない `Key`（`find.byKey()`）の方がテストが壊れにくい。
