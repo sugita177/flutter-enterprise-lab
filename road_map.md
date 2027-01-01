@@ -37,7 +37,7 @@ macOS（Apple Silicon）上の最小構成（Flutter SDK + Google Chrome）で�
 
 - [x] `flutter_test` パッケージの仕組み、テストディレクトリ構成、`flutter test` の実行とカバレッジ確認
 - [x] 純粋な Dart クラス・ドメインロジックの単体テスト（Unit Test: `group`, `test`, `expect`, マッチャー、`setUp` / `tearDown`）
-- [ ] 依存性の抽象化とテストダブル（Fake / Stub / Mock）を使ったテスト手法（外部依存を切り離す設計）
+- [x] 依存性の抽象化とテストダブル（Fake / Stub / Mock）を使ったテスト手法（外部依存を切り離す設計）
 - [ ] Widget テストの基礎（`testWidgets`, `WidgetTester`, `find`, `pump` / `pumpAndSettle` による描画とユーザー操作の自動検証）
 
 ---
