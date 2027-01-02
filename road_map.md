@@ -44,8 +44,8 @@ macOS（Apple Silicon）上の最小構成（Flutter SDK + Google Chrome）で�
 
 ## Phase 4: 状態管理とエンタープライズ・アーキテクチャ
 
-- [ ] 標準 `setState` / `ChangeNotifier` / `InheritedWidget` の仕組みと、中〜大規模アプリにおける限界の理解
-- [ ] 状態管理ライブラリの概念比較と実践（**Riverpod** およびエンタープライズで採用例の多い **BLoC** の特徴・使い分け・実践）
+- [x] 標準 `setState` / `ChangeNotifier` / `InheritedWidget` の仕組みと、中〜大規模アプリにおける限界の理解
+- [x] 状態管理ライブラリの概念比較と実践（**Riverpod** およびエンタープライズで採用例の多い **BLoC** の特徴・使い分け・実践）
 - [ ] Clean Architecture / Repository パターンによる Presentation 層・Application/State 層・Domain 層・Data 層の分離と単体テスト実装
 - [ ] ビルド設定と環境分離（`--dart-define` / `--dart-define-from-file` による開発・検証・本番環境の切り替えと DI 構成）
 - [ ] グローバルエラーハンドリング（`FlutterError.onError` / `PlatformDispatcher.instance.onError` とユーザー向けフォールバック UI 設計）
